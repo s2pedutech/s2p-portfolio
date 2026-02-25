@@ -1,0 +1,94 @@
+<div class="portfolio-shell">
+
+  <!-- Minimal branding bar -->
+  <header class="brand-bar">
+    <div class="brand-logo">
+      <span class="logo-s2p">S2P</span>
+      <span class="logo-edu">Edutech</span>
+    </div>
+    <span class="brand-tagline">AI &amp; ML Solutions</span>
+  </header>
+
+  <!-- VIEWPORT -->
+  <div class="viewport">
+    <div class="track" [style.transform]="'translateX(' + (-currentIndex * 100) + '%)'">
+
+      <!-- SLIDE 0: ABOUT -->
+      <div class="slide about-slide">
+        <div class="about-content">
+          <div class="about-left">
+            <span class="slide-label">Who We Are</span>
+            <h2>About <span>S2P Edutech</span></h2>
+            <p>S2P Edutech is a premier AI &amp; ML education and solutions company dedicated to empowering students, professionals, and enterprises with practical, industry-ready skills and technology. We bridge the gap between AI theory and real-world application.</p>
+            <div class="about-points">
+              <div class="about-point"><span class="pt-icon">🎯</span><span>Mission-driven learning through real-world projects</span></div>
+              <div class="about-point"><span class="pt-icon">⚡</span><span>Cutting-edge curriculum updated with the latest in AI &amp; GenAI</span></div>
+              <div class="about-point"><span class="pt-icon">🤝</span><span>Industry partnerships for high-impact placements</span></div>
+            </div>
+          </div>
+          <div class="about-right">
+            <div class="stat-grid">
+              <div class="stat-box"><span class="s-num">50+</span><span class="s-lbl">Projects</span></div>
+              <div class="stat-box"><span class="s-num">500+</span><span class="s-lbl">Learners</span></div>
+              <div class="stat-box"><span class="s-num">10+</span><span class="s-lbl">Partners</span></div>
+              <div class="stat-box"><span class="s-num">5+</span><span class="s-lbl">Years</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT SLIDES -->
+      <ng-container *ngFor="let s of slides">
+        <div class="slide project-slide" *ngIf="isProject(s)">
+          <div class="proj-left">
+            <div class="proj-icon">{{ s.icon }}</div>
+            <span class="proj-cat">{{ s.category }}</span>
+            <div class="proj-badges">
+              <span class="badge-year">📅 {{ s.year }}</span>
+              <span [class]="'badge-status status-' + s.status.toLowerCase()">● {{ s.status }}</span>
+            </div>
+            <div class="proj-tech">
+              <span *ngFor="let t of s.tech">{{ t }}</span>
+            </div>
+            <a *ngIf="s.link" [href]="s.link" target="_blank" rel="noopener" class="live-btn">🔗 View Live</a>
+          </div>
+          <div class="proj-right">
+            <span class="slide-label">Featured Project</span>
+            <h2>{{ s.title }}</h2>
+            <p class="proj-desc">{{ s.description }}</p>
+            <div class="detail-block">
+              <h4>🔍 Business Problem</h4>
+              <p>{{ s.problem }}</p>
+            </div>
+            <div class="detail-block">
+              <h4>✅ Key Highlights</h4>
+              <ul>
+                <li *ngFor="let h of s.highlights">{{ h }}</li>
+              </ul>
+            </div>
+            <div class="impact-bar">
+              <span class="impact-icon">🚀</span>
+              <span>{{ s.impact }}</span>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+
+  <!-- FOOTER: arrows + dots -->
+  <footer class="slide-footer">
+    <button class="nav-btn prev" (click)="prev()" [disabled]="currentIndex === 0">&#8249;</button>
+    <div class="dots">
+      <button
+        *ngFor="let s of slides; let i = index"
+        class="dot"
+        [class.active]="i === currentIndex"
+        (click)="goTo(i)">
+      </button>
+    </div>
+    <button class="nav-btn next" (click)="next()" [disabled]="currentIndex === total - 1">&#8250;</button>
+  </footer>
+
+</div>

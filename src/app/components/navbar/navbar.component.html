@@ -1,0 +1,18 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="container nav-inner">
+    <div class="logo">
+      <span class="logo-s2p">S2P</span>
+      <span class="logo-edutech">Edutech</span>
+    </div>
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li><a (click)="scrollTo('about')">About</a></li>
+      <li><a (click)="scrollTo('services')">Services</a></li>
+      <li><a (click)="scrollTo('projects')">Projects</a></li>
+      <li><a (click)="scrollTo('contact')">Contact</a></li>
+    </ul>
+    <a class="btn-primary nav-cta" (click)="scrollTo('contact')">Get in Touch</a>
+    <button class="hamburger" (click)="menuOpen=!menuOpen" [class.active]="menuOpen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
